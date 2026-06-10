@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProlinkX - AI Shortlisted Talent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --bg-dark: #050509;
+            --card-bg: #0f1016;
+            --card-border: #1f212e;
+            --text-white: #ffffff;
+            --text-gray: #9ca3af;
+            --text-purple: #a78bfa;
+            --accent-purple: #8b5cf6;
+            --accent-glow: rgba(139, 92, 246, 0.5);
+            --accent-green: #10b981;
+            --accent-cyan: #06b6d4;
+            --accent-yellow: #f59e0b;
+            --gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            /* Creating the Tech Grid Background */
+            background-image:
+                linear-gradient(rgba(19, 20, 31, 0.8), rgba(5, 5, 9, 1)),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .text-green {
+            color: var(--accent-green);
+        }
+
+        .text-yellow {
+            color: var(--accent-yellow);
+        }
+
+        .text-purple {
+            color: var(--text-purple);
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a.active,
+        nav a:hover {
+            color: var(--text-white);
+            font-weight: 500;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .role-badge {
+            border: 1px solid #4c1d95;
+            color: #c4b5fd;
+            background: rgba(76, 29, 149, 0.3);
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+        }
+
+        .sign-out {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-tabs {
+            display: inline-flex;
+            background: rgba(212, 53, 172, 0.05);
+            border-radius: 999px;
+            padding: 6px;
+            gap: 6px;
+        }
+
+        .tab {
+            padding: 8px 18px;
+            border-radius: 999px;
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .tab:hover {
+            color: white;
+        }
+
+        .tab.active {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+        }
+
+        /* --- MAIN CONTENT --- */
+        main {
+            padding: 40px 0 80px;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .status-text {
+            color: #a78bfa;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        .subtitle strong {
+            color: #e5e7eb;
+        }
+
+        /* --- LAYOUT GRID --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        /* --- TALENT CARDS --- */
+        .talent-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            background-image: var(--gradient-card);
+        }
+
+        /* GLOW EFFECT ON HOVER */
+        .talent-card:hover {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.15), inset 0 0 20px rgba(139, 92, 246, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Adding a subtle glow element behind specific cards to mimic the image exactly */
+        .talent-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .talent-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .profile-section {
+            display: flex;
+            gap: 16px;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .avatar.elena {
+            background: linear-gradient(135deg, #7c3aed, #c026d3);
+        }
+
+        .avatar.marcus {
+            background: linear-gradient(135deg, #0891b2, #2563eb);
+        }
+
+        .avatar.sarah {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+        }
+
+        .profile-info h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .role {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.08);
+            color: #d1d5db;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .match-score {
+            text-align: right;
+        }
+
+        .match-id {
+            background: #1f2937;
+            color: #9ca3af;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 8px;
+            font-family: monospace;
+        }
+
+        .score-val {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+
+        .score-label {
+            color: var(--accent-cyan);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* METRICS ROW */
+        .metrics-row {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .metric h4 {
+            font-size: 0.7rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .metric p {
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .metric i {
+            font-size: 0.9rem;
+        }
+
+        /* WHY AI PICKED THIS */
+        .ai-reasoning {
+            margin-bottom: 0;
+        }
+
+        .ai-title {
+            color: #c084fc;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ai-reasoning ul {
+            list-style: none;
+        }
+
+        .ai-reasoning li {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 14px;
+        }
+
+        .ai-reasoning li::before {
+            content: '•';
+            color: #c084fc;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* ACTIONS COLUMN IN GRID */
+        .card-actions {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-20%);
+            /* Adjusted for layout */
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 160px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #8b5cf6, #a855f7);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-white);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-text {
+            background: transparent;
+            color: var(--text-gray);
+            font-size: 0.8rem;
+        }
+
+        .btn-text:hover {
+            color: var(--text-white);
+        }
+
+
+        /* --- SIDEBAR INSIGHTS --- */
+        .insights-card {
+            background: #0f1016;
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .insights-header {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .insight-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-purple);
+        }
+
+        .progress-section {
+            margin-bottom: 24px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--text-gray);
+        }
+
+        .progress-val {
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        .progress-track {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .p-cyan {
+            background: var(--accent-cyan);
+            width: 94%;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+        }
+
+        .p-purple {
+            background: #8b5cf6;
+            width: 87%;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+
+        .p-green {
+            background: var(--accent-green);
+            width: 92%;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        .quote-box {
+            font-style: italic;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            border-left: 2px solid var(--accent-purple);
+            padding-left: 15px;
+        }
+
+        .quote-box strong {
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-full:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-actions {
+                position: static;
+                transform: none;
+                flex-direction: row;
+                width: 100%;
+                margin-top: 20px;
+                justify-content: flex-end;
+            }
+
+            .btn {
+                width: auto;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav-content">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span>ProlinkX</span>
+            </div>
+            <div style="width:100%;display:flex;justify-content:center;">
+                <nav class="top-tabs">
+                    <a href="producer-dashboard.html" class="tab">Dashboard</a>
+                    <a href="shortlist.html" class="tab">Shortlist</a>
+                    <a href="messages.html" class="tab">Messages</a>
+                </nav>
+            </div>
+            </main>
+            <script type="module">
+                import { requireAuth } from "./js/auth-guard.js";
+                requireAuth(["producer"]);
+
+                // Set active tab based on current page
+                document.addEventListener('DOMContentLoaded', function () {
+                    const tabs = document.querySelectorAll('.top-tabs .tab');
+                    tabs.forEach(tab => {
+                        if (window.location.pathname.endsWith(tab.getAttribute('href'))) {
+                            tab.classList.add('active');
+                        } else {
+                            tab.classList.remove('active');
+                        }
+                    });
+                });
+
+                // Outcome context check (friendlier UX)
+                const outcomeId = localStorage.getItem("active_outcome");
+                if (!outcomeId) {
+                    // Hide main content, show friendly message
+                    document.querySelector("main.container").style.display = "none";
+                    const msg = document.createElement("div");
+                    msg.style.cssText = "max-width:500px;margin:80px auto;padding:40px 30px;background:#18181b;border-radius:16px;text-align:center;color:#fff;box-shadow:0 4px 32px rgba(0,0,0,0.18);";
+                    msg.innerHTML = `
+                    <h2 style='color:#a78bfa;margin-bottom:18px;'>No Outcome Selected</h2>
+                    <p style='color:#bdbdbd;margin-bottom:28px;'>To view your AI Shortlist, please select an outcome from your Dashboard first.</p>
+                    <button id='goToDashboard' style='background:linear-gradient(90deg,#8b5cf6,#06b6d4);color:#fff;border:none;padding:12px 32px;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;'>Go to Dashboard</button>
+                `;
+                    document.body.appendChild(msg);
+                    document.getElementById('goToDashboard').onclick = () => {
+                        window.location.href = 'producer-dashboard.html';
+                    };
+                } else {
+                    // Invite to Hire button logic
+                    document.querySelectorAll('.btn-primary').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            localStorage.setItem('hiring_outcome', outcomeId);
+                            window.location.href = 'messages.html';
+                        });
+                    });
+
+                    // Add to Compare button logic
+                    document.querySelectorAll('.btn-text').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            btn.textContent = 'Added ✓';
+                            btn.style.color = '#10b981';
+                        });
+                    });
+                }
+
+                // Sign out logic
+                document.querySelectorAll('.sign-out').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        localStorage.clear();
+                        sessionStorage.clear();
+                        window.location.href = 'index.html';
+                    });
+                });
+            </script>
+</body>
+
+</html>
+<div class="user-actions">
+    <span class="badge role-badge">PRODUCER</span>
+    <a href="#" class="sign-out"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+</div>
+</div>
+</header>
+
+<main class="container">
+
+    <div class="page-header">
+        <div class="status-text">
+            <i class="fa-solid fa-microchip"></i> Feasibility Analysis Complete
+        </div>
+        <h1>AI Shortlisted Talent</h1>
+        <p class="subtitle">Candidates ranked by <strong>outcome-fit</strong>, <strong>risk assessment</strong>, and
+            <strong>delivery confidence</strong>.
+        </p>
+    </div>
+
+    <div class="content-grid">
+
+        <div class="talent-list">
+
+            <div class="talent-card">
+                <div class="card-top">
+                    <div class="profile-section">
+                        <div class="avatar elena">EV</div>
+                        <div class="profile-info">
+                            <h2>Elena V. <i class="fa-solid fa-venus" style="font-size: 0.8rem; color: #06b6d4;"></i>
+                            </h2>
+                            <p class="role">Senior Solidity Engineer</p>
+                            <div class="tags">
+                                <span class="tag">Smart Contracts</span>
+                                <span class="tag">DeFi</span>
+                                <span class="tag">Auditing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="match-score">
+                        <div class="match-id">ID: G8EF2F</div>
+                        <div class="score-val">98%</div>
+                        <div class="score-label">MATCH SCORE</div>
+                    </div>
+                </div>
+
+                <div class="metrics-row" style="max-width: 70%;">
+                    <div class="metric">
+                        <h4>Delivery</h4>
+                        <p><i class="fa-regular fa-clock text-green"></i> 2 Weeks</p>
+                    </div>
+                    <div class="metric">
+                        <h4>Budget</h4>
+                        <p><i class="fa-solid fa-wallet text-green"></i> $8,500</p>
+                    </div>
+                    <div class="metric">
+                        <h4>Risk</h4>
+                        <p class="text-green"><i class="fa-regular fa-circle-check"></i> Low Risk</p>
+                    </div>
+                </div>
+
+                <div class="ai-reasoning">
+                    <div class="ai-title"><i class="fa-solid fa-bolt"></i> WHY AI PICKED THIS</div>
+                    <ul>
+                        <li>Perfect match for DeFi lending protocols pattern</li>
+                        <li>Previous ex-Coinbase infrastructure experience</li>
+                        <li>3 verified smart contract audits on file</li>
+                    </ul>
+                </div>
+
+                <div class="card-actions">
+                    <button class="btn btn-primary">Invite to Hire <i class="fa-solid fa-chevron-right"
+                            style="font-size: 0.7em; margin-left: 5px;"></i></button>
+                    <button class="btn btn-outline">View Profile</button>
+                    <button class="btn btn-text">Add to Compare</button>
+                </div>
+            </div>
+
+            <div class="talent-card">
+                <div class="card-top">
+                    <div class="profile-section">
+                        <div class="avatar marcus">MJ</div>
+                        <div class="profile-info">
+                            <h2>Marcus J. <i class="fa-solid fa-venus" style="font-size: 0.8rem; color: #06b6d4;"></i>
+                            </h2>
+                            <p class="role">Full-stack Web3 Developer</p>
+                            <div class="tags">
+                                <span class="tag">React</span>
+                                <span class="tag">Ethers.js</span>
+                                <span class="tag">Node.js</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="match-score">
+                        <div class="score-val" style="color: #22d3ee;">94%</div>
+                        <div class="score-label" style="color: #22d3ee;">MATCH SCORE</div>
+                    </div>
+                </div>
+
+                <div class="metrics-row" style="max-width: 70%;">
+                    <div class="metric">
+                        <h4>Delivery</h4>
+                        <p><i class="fa-regular fa-clock text-green"></i> 2.5 Weeks</p>
+                    </div>
+                    <div class="metric">
+                        <h4>Budget</h4>
+                        <p><i class="fa-solid fa-wallet text-green"></i> $7,200</p>
+                    </div>
+                    <div class="metric">
+                        <h4>Risk</h4>
+                        <p class="text-green"><i class="fa-regular fa-circle-check"></i> Low Risk</p>
+                    </div>
+                </div>
+
+                <div class="ai-reasoning">
+                    <div class="ai-title"><i class="fa-solid fa-bolt"></i> WHY AI PICKED THIS</div>
+                    <ul>
+                        <li>Strong frontend + contract integration history</li>
+                        <li>Highly responsive communication metrics</li>
+                        <li>Under budget with high quality score</li>
+                    </ul>
+                </div>
+
+                <div class="card-actions">
+                    <button class="btn btn-primary">Invite to Hire <i class="fa-solid fa-chevron-right"
+                            style="font-size: 0.7em; margin-left: 5px;"></i></button>
+                    <button class="btn btn-outline">View Profile</button>
+                    <button class="btn btn-text">Add to Compare</button>
+                </div>
+            </div>
+
+            <div class="talent-card">
+                <div class="card-top">
+                    <div class="profile-section">
+                        <div class="avatar sarah">SK</div>
+                        <div class="profile-info">
+                            <h2 style="color: #a78bfa;">Sarah K.</h2>
+                            <p class="role">Smart Contract Architect</p>
+                            <div class="tags">
+                                <span class="tag">Rust</span>
+                                <span class="tag">Solidity</span>
+                                <span class="tag">System Design</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="match-score">
+                        <div class="match-id">ID: 4PJ4IH</div>
+                        <div class="score-val" style="color: #22d3ee;">88%</div>
+                        <div class="score-label" style="color: #22d3ee;">MATCH SCORE</div>
+                    </div>
+                </div>
+
+                <div class="metrics-row" style="max-width: 70%;">
+                    <div class="metric">
+                        <h4>Delivery</h4>
+                        <p><i class="fa-regular fa-clock text-green"></i> 3 Weeks</p>
+                    </div>
+                    <div class="metric">
+                        <h4>Budget</h4>
+                        <p><i class="fa-solid fa-wallet text-green"></i> $9,000</p>
+                    </div>
+                    <div class="metric">
+                        <h4>Risk</h4>
+                        <p class="text-yellow"><i class="fa-solid fa-shield-halved"></i> Medium Risk</p>
+                    </div>
+                </div>
+
+                <div class="ai-reasoning">
+                    <div class="ai-title"><i class="fa-solid fa-bolt"></i> WHY AI PICKED THIS</div>
+                    <ul>
+                        <li>Exceptional architectural patterns</li>
+                        <li>Slightly higher budget but worth for scale</li>
+                        <li>Available to start immediately</li>
+                    </ul>
+                </div>
+
+                <div class="card-actions">
+                    <button class="btn btn-primary">Invite to Hire <i class="fa-solid fa-chevron-right"
+                            style="font-size: 0.7em; margin-left: 5px;"></i></button>
+                    <button class="btn btn-outline">View Profile</button>
+                    <button class="btn btn-text">Add to Compare</button>
+                </div>
+            </div>
+
+        </div>
+
+        <aside>
+            <div class="insights-card">
+                <div class="insights-header">
+                    <div class="insight-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h3>Decision Insights</h3>
+                        <p style="color:var(--text-gray); font-size: 0.8rem;">AI Analysis of shortlist</p>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-label">
+                        <span>Skill Coverage</span>
+                        <span class="progress-val">94%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill p-cyan"></div>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-label">
+                        <span>Timeline Confidence</span>
+                        <span class="progress-val">87%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill p-purple"></div>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-label">
+                        <span>Budget Alignment</span>
+                        <span class="progress-val">92%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill p-green"></div>
+                    </div>
+                </div>
+
+                <div class="quote-box">
+                    "Based on your requirement for <strong>DeFi security experience</strong>, the AI prioritized
+                    candidates with verified audit histories over lower rates. This reduces smart contract risk by an
+                    estimated 40%."
+                </div>
+
+                <button class="btn-full">Download Full Report</button>
+
+            </div>
+        </aside>
+
+    </div>
+</main>
+</body>
+
+</html>

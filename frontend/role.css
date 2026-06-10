@@ -1,0 +1,164 @@
+/* ===============================
+   PROLINKX – ROLE SELECTION PAGE
+   (Isolated & Safe)
+================================ */
+
+/* Page wrapper */
+.role-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0d5cff, #083b9a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+/* Main container */
+.role-shell {
+  width: 100%;
+  max-width: 620px;
+  padding: 40px 28px;
+  text-align: center;
+}
+
+/* Badge */
+.onboarding-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  background: rgba(255,255,255,0.15);
+  margin-bottom: 28px;
+}
+
+/* Headings */
+.headline {
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.subtext {
+  font-size: 15px;
+  opacity: 0.75;
+  margin-bottom: 44px;
+}
+
+/* Role cards container */
+.role-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+/* Individual role card */
+.role-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 28px;
+  border-radius: 26px;
+  background: rgba(255,255,255,0.12);
+  border: 2px solid rgba(255,255,255,0.18);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255,255,255,0.18);
+}
+
+/* Active card */
+.role-card.active {
+  border-color: #ffffff;
+  background: rgba(255,255,255,0.22);
+}
+
+/* Left content */
+.role-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.glyph {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.role-card.active .glyph {
+  background: #ffffff;
+  color: #0d5cff;
+}
+
+/* Text */
+.role-copy {
+  text-align: left;
+}
+
+.role-copy h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.role-copy p {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* Selection indicator */
+.role-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+}
+
+.role-card.active .role-check {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Continue button */
+#continueBtn {
+  width: 100%;
+  padding: 18px;
+  border-radius: 48px;
+  font-size: 17px;
+  font-weight: 700;
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  border: 2px solid rgba(255,255,255,0.35);
+  cursor: not-allowed;
+  transition: all 0.3s ease;
+}
+
+#continueBtn.enabled {
+  background: #ffffff;
+  color: #0d5cff;
+  border-color: #ffffff;
+  cursor: pointer;
+}
+
+#continueBtn.enabled:hover {
+  transform: translateY(-2px);
+}
+
+.role-check {
+  pointer-events: none;
+}
+
+.role-card {
+  cursor: pointer;
+}

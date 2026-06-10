@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>ProlinkX | Sign In</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="card">
+
+      <!-- LEFT PANEL -->
+      <div class="left">
+        <h1>WELCOME</h1>
+        <h3>ProlinkX</h3>
+        <p>
+          AI-powered hiring meets Web3 trust.
+          Build reputation. Hire smarter.
+        </p>
+
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="right">
+        <h2>Sign in</h2>
+        <p class="sub">Access your account</p>
+
+        <form id="loginForm">
+          <input id="email" type="email" placeholder="Email" required />
+          <input id="password" type="password" placeholder="Password" required />
+
+          <div class="row">
+            <label>
+              <input type="checkbox" />
+              Remember me
+            </label>
+            <a href="#">Forgot password?</a>
+          </div>
+
+          <button id="loginBtn" type="submit">Sign in</button>
+        </form>
+
+        <div class="divider">or</div>
+
+        <button class="alt" id="walletBtn" type="button">Connect Wallet</button>
+
+        <small id="status"></small>
+
+        <p class="signup">
+          Don’t have an account? <a href="signup.html">Sign up</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

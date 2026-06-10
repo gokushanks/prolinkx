@@ -1,0 +1,136 @@
+<nav class="top-tabs">
+  <a href="producer-dashboard.html" class="tab">Dashboard</a>
+  <a href="shortlist.html" class="tab">Shortlist</a>
+  <a href="messages.html" class="tab">Messages</a>
+</nav>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProlinkX | Freelancer Dashboard</title>
+  <link rel="stylesheet" href="freelancer-dashboard.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="logo-box">P</div>
+      <span class="brand-name">ProlinkX</span>
+      <span class="badge-role">FREELANCER</span>
+    </div>
+    <div class="nav-right">
+      <div class="wallet-pill">
+        <span class="status-dot"></span>
+        0x4f...8a2e
+      </div>
+      <button id="logoutBtn" class="btn-signout">Sign Out</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="dashboard-header">
+      <h1>Hiring Intelligence</h1>
+      <p>
+        Unifying on-chain work history with predictive AI insights. 
+        The definitive command center for the modern freelance professional.
+      </p>
+    </header>
+
+    <section class="stats-container">
+      <div class="card stat-box">
+        <label>MATCH PROBABILITY</label>
+        <div class="stat-content">
+          <span class="big-number">94.2%</span>
+          <span class="trend-up">↑ 4%</span>
+        </div>
+      </div>
+
+      <div class="card stat-box">
+        <label>NETWORK REPUTATION</label>
+        <div class="stat-content">
+          <span class="big-number">98 <span class="dim-text">/ 100</span></span>
+        </div>
+      </div>
+
+      <div class="card stat-box">
+        <label>OPTIMIZATION GAPS</label>
+        <div class="stat-content">
+          <span class="big-number">02</span>
+          <span class="status-tag">Detected</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <section class="opps-section">
+        <h2 class="section-title">Verified Opportunities</h2>
+
+        <div class="card opp-card">
+          <div class="opp-details">
+            <h3>E-Commerce Protocol Redesign</h3>
+            <div class="opp-meta">
+              <span class="match-badge">HIGH MATCH</span>
+              <span class="meta-item">4 Weeks</span>
+              <span class="currency">12.5 ETH</span>
+            </div>
+          </div>
+          <button class="btn-review">Review</button>
+        </div>
+
+        <div class="card opp-card">
+          <div class="opp-details">
+            <h3>DeFi Yield Visualizer Prototype</h3>
+            <div class="opp-meta">
+              <span class="match-badge">HIGH MATCH</span>
+              <span class="meta-item">2 Weeks</span>
+              <span class="currency">6,000 USDC</span>
+            </div>
+          </div>
+          <button class="btn-review">Review</button>
+        </div>
+
+        <div class="card opp-card">
+          <div class="opp-details">
+            <h3>L2 Documentation Synthesis</h3>
+            <div class="opp-meta">
+              <span class="match-badge orange">MID MATCH</span>
+              <span class="meta-item">Ongoing</span>
+              <span class="currency">85 USDC / hr</span>
+            </div>
+          </div>
+          <button class="btn-review">Review</button>
+        </div>
+      </section>
+
+      <aside class="analysis-section">
+        <div class="card analysis-card">
+          <h3 class="analysis-title">
+            <span class="icon-diamond">◆</span> Matching Analysis
+          </h3>
+
+          <ul class="analysis-list">
+            <li>
+              <div class="step-num">1</div>
+              <p>Your <strong>Fintech UX</strong> pedigree is verified across 3 separate protocol deployments.</p>
+            </li>
+            <li>
+              <div class="step-num">2</div>
+              <p><strong>100% On-chain delivery</strong> rate creates a statistically significant trust advantage.</p>
+            </li>
+            <li>
+              <div class="step-num">3</div>
+              <p>Current technical stack perfectly mirrors <strong>Solidity + React</strong> requirements.</p>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script src="dashboard.js"></script>
+  <script type="module">
+    import { requireAuth } from "./js/auth-guard.js";
+    requireAuth(["freelancer"]);
+  </script>
+</body>
+</html>

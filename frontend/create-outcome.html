@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProlinkX - Create Outcome</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-dark: #050a10;
+            --card-bg: rgba(13, 20, 31, 0.6);
+            --border-color: #1e293b;
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --accent-blue: #0ea5e9;
+            --input-bg: #09101a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% -20%, #1e293b 0%, transparent 50%);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 40px;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: var(--accent-blue);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .badge {
+            font-size: 10px;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-left: 8px;
+        }
+
+        .sign-out {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dim);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb-icon {
+            color: var(--accent-blue);
+            border: 1px solid var(--border-color);
+            padding: 5px;
+            border-radius: 8px;
+            display: flex;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .highlight {
+            color: var(--accent-blue);
+        }
+
+        .subtitle {
+            color: var(--text-dim);
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* Layout Grid */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            min-height: 450px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .icon-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+
+        .blue-glow { color: #38bdf8; box-shadow: 0 0 15px rgba(56, 189, 248, 0.2); }
+        .cyan-glow { color: #22d3ee; box-shadow: 0 0 15px rgba(34, 211, 238, 0.2); }
+
+        /* Form Elements */
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: white;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .input-with-prefix, .input-with-suffix {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .input-with-prefix span, .input-with-suffix span {
+            position: absolute;
+            color: var(--text-dim);
+            pointer-events: none;
+        }
+
+        .input-with-prefix span { left: 16px; }
+        .input-with-prefix input { padding-left: 32px; }
+
+        .input-with-suffix span { right: 16px; }
+        .input-with-suffix input { padding-right: 50px; }
+
+        .btn-primary {
+            width: 100%;
+            background: #0c4a6e;
+            color: var(--accent-blue);
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: auto;
+        }
+
+        .btn-primary:hover {
+            background: #075985;
+            color: white;
+        }
+
+        /* Empty State Area */
+        .empty-state {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .sparkle-box {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            color: var(--text-dim);
+        }
+
+
+
+        @media (max-width: 850px) {
+            .grid-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <span class="logo-icon">P</span>
+    <span class="logo-text">
+      ProlinkX <span class="badge">PRODUCER</span>
+    </span>
+  </div>
+
+  <button id="logoutBtn" class="sign-out">
+    <i data-lucide="log-out"></i> Sign Out
+  </button>
+</header>
+
+
+    <main class="container">
+        <div class="breadcrumb">
+            <div class="breadcrumb-icon"><i data-lucide="target" size="14"></i></div>
+            <span>New Outcome</span>
+        </div>
+
+        <h1>Create <span class="highlight">Outcome</span></h1>
+        <p class="subtitle">Define what success looks like. Let AI evaluate feasibility and optimize your production strategy.</p>
+
+        <section class="grid-layout">
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon-circle blue-glow"><i data-lucide="zap"></i></div>
+                    <h3>Outcome Details</h3>
+                </div>
+
+                <div class="input-group">
+                    <label><i data-lucide="target" size="14"></i> Outcome Goal</label>
+                    <input type="text" id="outcome-goal" placeholder="e.g. Build landing page with Web3 integration">
+                </div>
+
+                <div class="input-group">
+                    <label><i data-lucide="code-2" size="14"></i> Required Skills</label>
+                    <input type="text" id="required-skills" placeholder="e.g. React, TypeScript, Web3, Tailwind">
+                </div>
+
+                <div class="row">
+                    <div class="input-group" style="flex: 1;">
+                        <label><i data-lucide="dollar-sign" size="14"></i> Budget</label>
+                        <div class="input-with-prefix">
+                            <span>$</span>
+                            <input type="number" id="budget" placeholder="5,000">
+                        </div>
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label><i data-lucide="clock" size="14"></i> Timeline</label>
+                        <div class="input-with-suffix">
+                            <input type="number" id="timeline" placeholder="14">
+                            <span>days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" id="analyze-btn">
+                    <i data-lucide="sparkles"></i> Analyze Feasibility <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="card" id="analysisCard">
+                <div class="card-header">
+                    <div class="icon-circle cyan-glow"><i data-lucide="sparkle"></i></div>
+                    <h3>AI Feasibility Analysis</h3>
+                </div>
+
+                <div id="ai-results-container">
+                    <div class="empty-state">
+                        <div class="sparkle-box">
+                            <i data-lucide="sparkles" size="32"></i>
+                        </div>
+                        <h4>Enter outcome details to receive AI insights</h4>
+                        <p style="color: var(--text-dim); font-size: 14px; line-height: 1.5; max-width: 300px; margin: 0 auto;">
+                            Our AI will analyze your project parameters and provide feasibility scoring, budget assessment, and actionable recommendations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="dashboard.js"></script>
+    <script src="outcome-ai.js"></script>
+</script>
+<script>
+// Generate a unique outcome ID
+function generateOutcomeId() {
+    return "out_" + Date.now(); // simple, unique enough for MVP
+}
+
+// Attach to Analyze Feasibility button
+document.getElementById('analyze-btn')?.addEventListener('click', function(e) {
+    const outcomeId = generateOutcomeId();
+    // store active outcome
+    localStorage.setItem("active_outcome", outcomeId);
+
+    // OPTIONAL (but recommended): store draft outcome object
+    localStorage.setItem(
+        `outcome_${outcomeId}`,
+        JSON.stringify({
+            id: outcomeId,
+            title: "Smart Contract Audit",
+            createdAt: Date.now(),
+            status: "draft"
+        })
+    );
+
+    // redirect
+    window.location.href = "feasibility.html";
+});
+</script>
+</body>
+</html>

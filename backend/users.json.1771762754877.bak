@@ -1,0 +1,102 @@
+[
+  {
+    "email": "jana123@gmail.com",
+    "password": "$2b$10$Adv2RNx22bAtcbjLYBxIketnDAi9NwbnFHkFxZIFaTP1rr0mlbera",
+    "role": null
+  },
+  {
+    "email": "gokulninja12@gmail.com",
+    "password": "$2b$10$bAJsPhmoOpvjCtLQOSBXre1cU5aLHQxMKR02C1YmsSsfPNMZEQw5.",
+    "role": null
+  },
+  {
+    "email": "goks21@gmail.com",
+    "password": "$2b$10$xJzKvltdR5AJZcOivwMHN.z6Rrdw50b9CenasSyUPIBXnOi9RKT2e",
+    "role": null
+  },
+  {
+    "email": "haku32@gmail.com",
+    "password": "$2b$10$7jHl.djfwbYQrfX8cDEz2uZPTGAQ/oqgi8AeYfs/euS0ZzB4FFoo.",
+    "role": null
+  },
+  {
+    "email": "goks321@gmail.com",
+    "password": "$2b$10$OV2toeTxCOumH/H53qQJDeqXSmup2U/Lt7UjLkooMRFqCr7bFpaUC",
+    "role": null
+  },
+  {
+    "email": "gokul321@gmail.com",
+    "password": "$2b$10$AXnUECC0Dbe6EMw9WWJn2OPwZV/0AApoqwjGczZYVAEqlfEV1zDMi",
+    "role": null
+  },
+  {
+    "email": "gokuls321@gmail.com",
+    "password": "$2b$10$uscvWmCaUw3NAEt847IfxuVX07dgsPEY2iqFSgjlvoER3OE8SLkvq",
+    "role": null
+  },
+  {
+    "email": "shanks321@gmail.com",
+    "password": "$2b$10$4WKfY0kn22epUx0f5JdPl.VJ5zgae0djWMnYsNrZw9mNKR10dmjna",
+    "role": null
+  },
+  {
+    "email": "testuser_12345@gmail.com",
+    "password": "$2b$10$CnN6SbtbDypZojBozip6.OjD5iK5UNEPd7fHvP6P8WEhoTcsg2vIC",
+    "role": null
+  },
+  {
+    "email": "testuser_123456@gmail.com",
+    "password": "$2b$10$sXSd//LcDuzafyldbFMTZOENyvbtiReraRC9p.f3XCbHWzwqVfBXK",
+    "role": null
+  },
+  {
+    "email": "testjosh@gmail.com",
+    "password": "$2b$10$jWVn9rd9x97OtfHE4Mmzl.rWMhP0QZZ8rrqOBPK7M.AyDYhkLXEWm",
+    "role": null
+  },
+  {
+    "email": "luffyking@gmail.com",
+    "password": "$2b$10$S4VdnsjxRaOwzP5cgFjKSOyWXAX8pyOvmTHXhMv08sFYlYGN..e12",
+    "role": null
+  },
+  {
+    "email": "fresh_user@gmail.com",
+    "password": "$2b$10$QQTD95xEQHjGSiPTSznXF.H4/s1hRu1JIbdx6lqgcnWcTCtswtVq.",
+    "role": "producer"
+  },
+  {
+    "email": "aceis321@gmail.com",
+    "password": "$2b$10$VFDyNkXXyuNdeA9BypgvaOB8/PqegxmwVCpsFpJOz/jTh8q7YTdce",
+    "role": null
+  },
+  {
+    "email": "gouil@gmail.com",
+    "password": "$2b$10$COy2cSgXEfOPvURn/13fgef1uXb20a0dxnTfubrfbTOxux35ZSDVW",
+    "role": null
+  },
+  {
+    "email": "cucku123@gmail.com",
+    "password": "$2b$10$rOIZBT4L74O1aeUZNZ/HUOzXaS9cakimeWLNCvGQKf.ABlQx2LHQm",
+    "role": null
+  },
+  {
+    "email": "gokuy@gmail.com",
+    "password": "$2b$10$XCDI2WTPttQ3bmQDHOeQAuecxv7LseS/gTmSNqrC2n/3Z.ddF6Nk.",
+    "role": null
+  },
+  {
+    "email": "gokulninja30@gmail.com",
+    "password": "$2b$10$EtSyn0XWsfS8dbqSifiu8ORL5oDncc6C3LjFK4rzCi7bsDQdfDwk2",
+    "role": "producer"
+  },
+  {
+    "email": "huggy123@gmail.com",
+    "password": "$2b$10$NfvQeySX9Hiq4Yetw50ZieMc505MQHbJqSW3MPKK54yb6tGXfjPVC",
+    "role": "producer"
+  },
+  {
+    "email": "huggy321@gmail.com",
+    "password": "$2b$10$MFvcP19MULSgsjllCMZxPeBortmMCbf6yyjAIgBzcCfCRh0qVLsCC",
+    "role": "freelancer"
+  }
+]

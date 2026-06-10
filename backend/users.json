@@ -1,0 +1,296 @@
+[
+  {
+    "email": "jana123@gmail.com",
+    "password": "$2b$10$Adv2RNx22bAtcbjLYBxIketnDAi9NwbnFHkFxZIFaTP1rr0mlbera",
+    "role": "producer",
+    "id": "fb8cd3c0-fa61-4668-86c7-a63b2be66c18"
+  },
+  {
+    "email": "gokulninja12@gmail.com",
+    "password": "$2b$10$bAJsPhmoOpvjCtLQOSBXre1cU5aLHQxMKR02C1YmsSsfPNMZEQw5.",
+    "role": null,
+    "id": "1ca37988-953d-4b6a-bf1f-2772ed738ffb"
+  },
+  {
+    "email": "goks21@gmail.com",
+    "password": "$2b$10$xJzKvltdR5AJZcOivwMHN.z6Rrdw50b9CenasSyUPIBXnOi9RKT2e",
+    "role": null,
+    "id": "f57a44df-ffba-4c49-a18b-c257fc9fad0d"
+  },
+  {
+    "email": "haku32@gmail.com",
+    "password": "$2b$10$7jHl.djfwbYQrfX8cDEz2uZPTGAQ/oqgi8AeYfs/euS0ZzB4FFoo.",
+    "role": null,
+    "id": "8415f8f3-b75d-4d6e-9df4-caa2fdc0f522"
+  },
+  {
+    "email": "goks321@gmail.com",
+    "password": "$2b$10$OV2toeTxCOumH/H53qQJDeqXSmup2U/Lt7UjLkooMRFqCr7bFpaUC",
+    "role": null,
+    "id": "9090c8fd-6776-4207-ad0e-19f0cee3056a"
+  },
+  {
+    "email": "gokul321@gmail.com",
+    "password": "$2b$10$AXnUECC0Dbe6EMw9WWJn2OPwZV/0AApoqwjGczZYVAEqlfEV1zDMi",
+    "role": null,
+    "id": "099480c7-e5c0-477b-a7e6-5e882c5b604c"
+  },
+  {
+    "email": "gokuls321@gmail.com",
+    "password": "$2b$10$uscvWmCaUw3NAEt847IfxuVX07dgsPEY2iqFSgjlvoER3OE8SLkvq",
+    "role": null,
+    "id": "7e1690a9-dc34-4fea-a7ac-d00d801afdd9"
+  },
+  {
+    "email": "shanks321@gmail.com",
+    "password": "$2b$10$4WKfY0kn22epUx0f5JdPl.VJ5zgae0djWMnYsNrZw9mNKR10dmjna",
+    "role": null,
+    "id": "c55a025e-2762-4329-90b5-e7d7f16be250"
+  },
+  {
+    "email": "testuser_12345@gmail.com",
+    "password": "$2b$10$CnN6SbtbDypZojBozip6.OjD5iK5UNEPd7fHvP6P8WEhoTcsg2vIC",
+    "role": null,
+    "id": "37563644-978e-4b63-84bd-f540fa0d233a"
+  },
+  {
+    "email": "testuser_123456@gmail.com",
+    "password": "$2b$10$sXSd//LcDuzafyldbFMTZOENyvbtiReraRC9p.f3XCbHWzwqVfBXK",
+    "role": null,
+    "id": "314369e5-4883-4ad2-a671-405c26cec15a"
+  },
+  {
+    "email": "testjosh@gmail.com",
+    "password": "$2b$10$jWVn9rd9x97OtfHE4Mmzl.rWMhP0QZZ8rrqOBPK7M.AyDYhkLXEWm",
+    "role": null,
+    "id": "2ce85358-682e-4953-bbff-bb478b910657"
+  },
+  {
+    "email": "luffyking@gmail.com",
+    "password": "$2b$10$S4VdnsjxRaOwzP5cgFjKSOyWXAX8pyOvmTHXhMv08sFYlYGN..e12",
+    "role": null,
+    "id": "3916611e-8dc0-4ffa-a6db-badbe7a10124"
+  },
+  {
+    "email": "fresh_user@gmail.com",
+    "password": "$2b$10$QQTD95xEQHjGSiPTSznXF.H4/s1hRu1JIbdx6lqgcnWcTCtswtVq.",
+    "role": "producer",
+    "id": "648a7004-c673-43b9-811a-52eb05d83d93"
+  },
+  {
+    "email": "aceis321@gmail.com",
+    "password": "$2b$10$VFDyNkXXyuNdeA9BypgvaOB8/PqegxmwVCpsFpJOz/jTh8q7YTdce",
+    "role": null,
+    "id": "0ec48120-8644-405e-8a5a-05cec0ebed61"
+  },
+  {
+    "email": "gouil@gmail.com",
+    "password": "$2b$10$COy2cSgXEfOPvURn/13fgef1uXb20a0dxnTfubrfbTOxux35ZSDVW",
+    "role": null,
+    "id": "8c110b21-7eb2-4fbd-83f6-065069523797"
+  },
+  {
+    "email": "cucku123@gmail.com",
+    "password": "$2b$10$rOIZBT4L74O1aeUZNZ/HUOzXaS9cakimeWLNCvGQKf.ABlQx2LHQm",
+    "role": null,
+    "id": "52ad3dfd-f72f-47c9-a13c-d1d3f227573b"
+  },
+  {
+    "email": "gokuy@gmail.com",
+    "password": "$2b$10$XCDI2WTPttQ3bmQDHOeQAuecxv7LseS/gTmSNqrC2n/3Z.ddF6Nk.",
+    "role": null,
+    "id": "63a5353d-9a3c-45a6-a51c-198851b2e127"
+  },
+  {
+    "email": "gokulninja30@gmail.com",
+    "password": "$2b$10$EtSyn0XWsfS8dbqSifiu8ORL5oDncc6C3LjFK4rzCi7bsDQdfDwk2",
+    "role": "producer",
+    "id": "76a2363f-927d-456d-8eef-a7c77677a606"
+  },
+  {
+    "email": "huggy123@gmail.com",
+    "password": "$2b$10$NfvQeySX9Hiq4Yetw50ZieMc505MQHbJqSW3MPKK54yb6tGXfjPVC",
+    "role": "producer",
+    "id": "e39661db-7f6f-4f73-84c9-eeb3686e0089"
+  },
+  {
+    "email": "huggy321@gmail.com",
+    "password": "$2b$10$MFvcP19MULSgsjllCMZxPeBortmMCbf6yyjAIgBzcCfCRh0qVLsCC",
+    "role": "freelancer",
+    "id": "04997677-86a9-4fe6-a199-963e9fa7051e"
+  },
+  {
+    "id": "user_1772042858044",
+    "email": "testuser_1772042857891@x.com",
+    "password": "$2b$10$ly2ImSyXRIzqd6Q2gvKGgu7uPJwGzjr6O.92/7LtIMru13dTytpoS",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1772042924648",
+    "email": "testuser_1772042924535@x.com",
+    "password": "$2b$10$RuAXPvCZ6u2RgvNt2YNLH.7neFZSos23xcIPa/N0w6inaUy6U4vEK",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1772043927768",
+    "email": "testuser_1772043927582@x.com",
+    "password": "$2b$10$Shq1PpJ4EvDlrDL2vPUi2uBLz9nHSIaE8uv8fXkl6ByjhfiwtC9sq",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1772044663826",
+    "email": "testuser_1772044663656@x.com",
+    "password": "$2b$10$tNBhCKGJxdISX/J1nz3lEuuRw28RvrU9tbS64fy8J73VxxvOedVCi",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773486580600",
+    "email": "testuser_1773486580463@x.com",
+    "password": "$2b$10$3R368yFRjYjEcp9gmIKCB.FTS.PWcImiZnokRinmEJRSsks5dAkKG",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773486637367",
+    "email": "testuser_1773486637218@x.com",
+    "password": "$2b$10$rWna/T9UfLiE10fw0VVi8u5Oy7fxWVkJN7bVW/D0ThJwWbBu.qWlC",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773487493564",
+    "email": "testuser_1773487493417@x.com",
+    "password": "$2b$10$tlgGBoLktT0Ltt3Jj0mXi.WpTdwDHqs4i5P7bbA5X3Dxk7qShd5dG",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773487788841",
+    "email": "testuser_1773487788744@x.com",
+    "password": "$2b$10$MoJe1Vk9949rNr3hTzKKYe/1HU7O5QEwvkFRMgGH3S0DswJYaFwVC",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773488079745",
+    "email": "testuser_1773488079532@x.com",
+    "password": "$2b$10$3d1SLlRss1zs6GTDu0M7kuNrfxIQLPM3UXJn1CiZ40XxvWTKJpmCS",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773488222881",
+    "email": "testuser_1773488222763@x.com",
+    "password": "$2b$10$CMeeat9q8B7uxWqPHByDvuRUBx/vUEsIX3nIK/W22Mgv9v0X28kkO",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773488564166",
+    "email": "testuser_1773488564058@x.com",
+    "password": "$2b$10$tofkAYTvCkCq3.BR3ZsLJeJr07YG8ZJeuCqcsqo85nvw5hJP092o6",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773488932496",
+    "email": "testuser_1773488932379@x.com",
+    "password": "$2b$10$CnnjSKhtfLfgwcoeAmfK7ORLDswzDU/Q77uEuOqfRxad9OmMQ.ary",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773489784534",
+    "email": "testuser_1773489784320@x.com",
+    "password": "$2b$10$hP2oif7BssExOi.VN1OlmOUICsokwQKD/LaZQoRCcrniQD5xQikcy",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773490075341",
+    "email": "testuser_1773490075204@x.com",
+    "password": "$2b$10$90tw0VrP/y86Cg2usUJU4uFB.OGORe2yJjilht9eugxfBWxAOzPSK",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773490091494",
+    "email": "testuser_1773490091154@x.com",
+    "password": "$2b$10$V8l0xZLQZPiQlgweDfY/wujbtYhsbbQZ2uHgyXvQUpdrVNN6ymABK",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773490259736",
+    "email": "testuser_1773490259631@x.com",
+    "password": "$2b$10$w96rJzeWRELOG/6goMCIme47pulZQJHlcPk6zgesd8ACKBf5ZnSGe",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773490352429",
+    "email": "testuser_1773490352317@x.com",
+    "password": "$2b$10$K.4qpg.1Ks6GTg9DZ15HuOkXW7WM6c4Gg3KJooCshIsuuCk.yuFs.",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773492442329",
+    "email": "testuser_1773492442222@x.com",
+    "password": "$2b$10$wM7ulgDfHrcopVnknp0Kwe9Aj7w7SkuQ1qdlbRO/xQUS9TPI7Zdt2",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773583426829",
+    "email": "testuser_1773583426725@x.com",
+    "password": "$2b$10$l8cJY6pgV9h19/aEbMoMVOEyVtr21SvpHii.RR5LaGvMwlfHlqfXu",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773583587406",
+    "email": "testuser_1773583587301@x.com",
+    "password": "$2b$10$leOOBlz7GgA7WB9Ai8Hv6e/BOVxwc3m5.DFiGKjRWMAOyBEDoQB22",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773584218936",
+    "email": "testuser_1773584218785@x.com",
+    "password": "$2b$10$dV3NQmvKihGwthk1jZFGyu0hURFqb7aB.JPzmUwmL4U/JHLavlLlS",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773588462228",
+    "email": "testuser_1773588462102@x.com",
+    "password": "$2b$10$lTvLRxKuJBOShkpWIEj9N.QHDVBjQr.SZWeLRMK9JCk97JueMO2p2",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773588881612",
+    "email": "testuser_1773588881487@x.com",
+    "password": "$2b$10$oyeSCAmHNOzN7opcoDDnsOvck/3w4LeRelU1dPCEfd2u9Q5z6cB3.",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773589198681",
+    "email": "testuser_1773589198572@x.com",
+    "password": "$2b$10$zwTzQyAVtes.dD.EjY0W7uNaHS/0x9ikjA3BofB2bCGDy4MLyNjEO",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773589455838",
+    "email": "testuser_1773589455713@x.com",
+    "password": "$2b$10$dknD0ny.I0skucP/g/jAfu70yaLT.9UsUEBilBuX8OKawBx3JTleq",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773589816478",
+    "email": "testuser_1773589816373@x.com",
+    "password": "$2b$10$cvl83AtntYVg0k5RpFoB8eHNkJTVGnau7PQy3dXux01TtrEwYPs0u",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773590040468",
+    "email": "testuser_1773590040366@x.com",
+    "password": "$2b$10$HAPT/7F0sG5kshNLAOEfaeJGIR.7.fBOnKVGDobuB0WiuKPLXLtGW",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773591003731",
+    "email": "testuser_1773591003631@x.com",
+    "password": "$2b$10$WbXX4xdY4MK/O3uiG2OVLuF7wVgHscxsTscBXkikC60iqnuUWSUSu",
+    "role": "freelancer"
+  },
+  {
+    "id": "user_1773591130212",
+    "email": "testuser_1773591130072@x.com",
+    "password": "$2b$10$E2NLy5SCAYVQFlGrnHFiw./K3hxFwPU9SIKyXstH.RYV1H5XyQxNC",
+    "role": "freelancer"
+  }
+]

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProlinkX | Producer Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+                        .top-tabs {
+                            display: inline-flex;
+                            background: rgba(255,255,255,0.05);
+                            border-radius: 999px;
+                            padding: 6px;
+                            gap: 6px;
+                        }
+                        .tab {
+                            padding: 8px 18px;
+                            border-radius: 999px;
+                            color: #9ca3af;
+                            text-decoration: none;
+                            font-size: 0.9rem;
+                            transition: all 0.2s ease;
+                        }
+                        .tab:hover {
+                            color: white;
+                        }
+                        .tab.active {
+                            background: rgba(255,255,255,0.12);
+                            color: white;
+                        }
+        :root {
+            --bg-deep: #08080a;
+            --panel-bg: rgba(18, 18, 22, 0.7);
+            --border-color: #242428;
+            --accent-purple: #6d28d9;
+            --accent-cyan: #22d3ee;
+            --text-primary: #ffffff;
+            --text-secondary: #8b8b92;
+            --status-risk: #f59e0b; 
+            --status-track: #10b981;
+            --nav-blur: rgba(8, 8, 10, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            /* Hexagonal Grid Background from image */
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(20, 20, 35, 0.4) 0%, transparent 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath fill='%231a1a1e' fill-opacity='0.5' d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9l11-6.35l11 6.35v12.7l-11 6.35l-11-6.35V17.9z'%3E%3C/path%3E%3C/svg%3E");
+            background-attachment: fixed;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            background: var(--nav-blur);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-box {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            border-radius: 6px;
+            transform: rotate(-15deg);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .badge-producer {
+            background: rgba(109, 40, 217, 0.12);
+            color: #a78bfa;
+            border: 1px solid rgba(109, 40, 217, 0.3);
+            padding: 5px 14px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        #logoutBtn {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Sign Out Brighten Effect */
+        #logoutBtn:hover {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.35);
+            transform: translateY(-1px);
+        }
+
+        /* --- DASHBOARD WRAPPER --- */
+        .container {
+            max-width: 1300px;
+            margin: 3.5rem auto;
+            padding: 0 2.5rem;
+        }
+
+        .header-content {
+            margin-bottom: 3rem;
+        }
+
+        .header-content h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-content p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        /* --- KPI SECTION --- */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .kpi-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.8rem;
+            border-radius: 16px;
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+
+        .kpi-card:hover {
+            border-color: #444;
+            transform: translateY(-5px);
+            background: rgba(24, 24, 28, 0.9);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .kpi-card span {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .kpi-card h2 {
+            font-size: 2rem;
+            margin-top: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* --- MAIN LAYOUT GRID --- */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 2.5rem;
+        }
+
+        /* --- OUTCOMES (LEFT) --- */
+        .outcome-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.8rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .outcome-card:hover {
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 5px; }
+        .card-header p { color: var(--text-secondary); font-size: 0.9rem; }
+
+        .status-pill {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 8px;
+            letter-spacing: 0.02em;
+        }
+
+        .risk { background: rgba(245, 158, 11, 0.1); color: var(--status-risk); border: 1px solid rgba(245, 158, 11, 0.2); }
+        .track { background: rgba(16, 185, 129, 0.1); color: var(--status-track); border: 1px solid rgba(16, 185, 129, 0.2); }
+
+        /* Progress Bar (Image Accurate) */
+        .progress-section { margin: 2rem 0; }
+        .progress-info { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px; }
+        
+        .progress-track {
+            height: 7px;
+            background: #1a1a1e;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-cyan) 100%);
+            border-radius: 20px;
+            transition: width 1.5s cubic-bezier(0.1, 0.5, 0.5, 1);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .view-link {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.2s;
+        }
+
+        .view-link:hover { gap: 10px; }
+
+        /* Action buttons (lifecycle controlled) */
+        [data-action] {
+            background: rgba(34, 211, 238, 0.12);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        [data-action]:hover {
+            background: rgba(34, 211, 238, 0.25);
+            border-color: rgba(34, 211, 238, 0.6);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+        }
+
+        /* --- AI INTELLIGENCE (RIGHT) --- */
+        .ai-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+        .ai-box {
+            background: rgba(15, 15, 20, 0.5);
+            border: 1px solid var(--border-color);
+            padding: 1.8rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--accent-purple);
+        }
+
+        .ai-box.alert::before { background: var(--status-risk); }
+        .ai-box.alert { border-color: rgba(245, 158, 11, 0.15); }
+
+        .ai-box h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .ai-box p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* AI Confidence specific */
+        .ai-box.ai-confidence h4 { color: var(--accent-purple); }
+        .ai-box.ai-confidence .ai-desc { margin-bottom: 14px; }
+        .ai-box.ai-confidence .ai-score-row { display:flex; align-items:center; gap:14px; }
+        .ai-box.ai-confidence .ai-score {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+        .ai-box.ai-confidence .ai-score-note { font-size:0.8rem;color:var(--text-secondary); }
+        .ai-box.ai-confidence .ai-meta { margin-top:12px;font-size:0.75rem;color:var(--text-secondary);opacity:0.85; }
+
+        .pro-tip {
+            border: 1px dashed var(--border-color);
+            padding: 1.2rem;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-align: center;
+            background: rgba(255,255,255,0.01);
+        } 
+        .create-outcome-btn {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            color: #fff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.35);
+            transition: all 0.25s ease;
+        }
+        
+        .create-outcome-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 30px rgba(34, 211, 238, 0.45);
+        }
+
+
+        @media (max-width: 1050px) {
+            .main-grid { grid-template-columns: 1fr; }
+            .kpi-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+    <div class="logo">
+        <div class="logo-box"></div>
+        ProlinkX
+    </div>
+
+    <div class="nav-right">
+        <!-- PRIMARY ACTION -->
+        <button class="create-outcome-btn" onclick="window.location.href='create-outcome.html'">
+            + Create Outcome
+        </button>
+
+        <span class="badge-producer">Producer</span>
+
+        <button id="logoutBtn">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path>
+            </svg>
+            Sign Out
+        </button>
+    </div>
+</nav>
+        <div style="width:100%;display:flex;justify-content:center;margin-top:18px;">
+            <nav class="top-tabs">
+                <a href="producer-dashboard.html" class="tab">Dashboard</a>
+                <a href="shortlist.html" class="tab">Shortlist</a>
+                <a href="messages.html" class="tab">Messages</a>
+            </nav>
+        </div>
+        
+
+
+    <div class="container">
+        <header class="header-content">
+            <h1>Hiring Command Center</h1>
+            <p>Outcome-first management powered by ProlinkX AI.</p>
+        </header>
+
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <span>Active Outcomes</span>
+                <h2>08</h2>
+            </div>
+            <div class="kpi-card">
+                <span>Hiring Risk</span>
+                <h2 style="color: var(--status-track)">Low</h2>
+            </div>
+            <div class="kpi-card">
+                <span>Budget Utilization</span>
+                <h2>42%</h2>
+            </div>
+            <div class="kpi-card">
+                <span>Avg. Completion</span>
+                <h2>94%</h2>
+            </div>
+        </section>
+
+        <div class="main-grid">
+            <div class="outcomes-container">
+                
+                <div class="outcome-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>ML Model to 90% Accuracy</h3>
+                            <p>Sentiment analysis for DeFi social signals</p>
+                        </div>
+                        <span class="status-pill risk">At Risk</span>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-info"><span>Progress</span><span>42%</span></div>
+                        <div class="progress-track"><div class="progress-fill" style="width: 42%"></div></div>
+                    </div>
+                    <div class="card-footer">
+                        <span>🕒 12 days remaining &nbsp; • &nbsp; $12,000</span>
+                        <button data-action="run-feasibility">Run Feasibility</button>
+                        <button data-action="view-feasibility">View Feasibility</button>
+                        <button data-action="open-shortlist">Shortlist Candidates</button>
+                        <button data-action="open-messages">Open Messages</button>
+                        <button data-action="contract-active">Activate Contract</button>
+                        <button data-action="manage-outcome">Manage Outcome</button>
+                    </div>
+                </div>
+
+                <div class="outcome-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Smart Contract Audit</h3>
+                            <p>Full security audit for NFT marketplace</p>
+                        </div>
+                        <span class="status-pill track">On Track</span>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-info"><span>Progress</span><span>80%</span></div>
+                        <div class="progress-track"><div class="progress-fill" style="width: 80%"></div></div>
+                    </div>
+                    <div class="card-footer">
+                        <span>🕒 5 days remaining &nbsp; • &nbsp; $8,200</span>
+                        <button data-action="run-feasibility">Run Feasibility</button>
+                        <button data-action="view-feasibility">View Feasibility</button>
+                        <button data-action="open-shortlist">Shortlist Candidates</button>
+                        <button data-action="open-messages">Open Messages</button>
+                        <button data-action="contract-active">Activate Contract</button>
+                        <button data-action="manage-outcome">Manage Outcome</button>
+                    </div>
+                </div>
+
+                <div class="outcome-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>API Integration Suite</h3>
+                            <p>Connect 5 blockchain data providers</p>
+                        </div>
+                        <span class="status-pill track">On Track</span>
+                    </div>
+                    <div class="progress-section">
+                        <div class="progress-info"><span>Progress</span><span>28%</span></div>
+                        <div class="progress-track"><div class="progress-fill" style="width: 28%"></div></div>
+                    </div>
+                    <div class="card-footer">
+                        <span>🕒 18 days remaining &nbsp; • &nbsp; $6,800</span>
+                        <button data-action="run-feasibility">Run Feasibility</button>
+                        <button data-action="view-feasibility">View Feasibility</button>
+                        <button data-action="open-shortlist">Shortlist Candidates</button>
+                        <button data-action="open-messages">Open Messages</button>
+                        <button data-action="contract-active">Activate Contract</button>
+                        <button data-action="manage-outcome">Manage Outcome</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="ai-sidebar">
+                <div class="ai-box alert">
+                    <h4>⚠️ Delivery Risk Detection</h4>
+                    <p>Freelancer response times on the "Smart Contract Audit" have increased by 40% in the last 48 hours. This pattern historically correlates with timeline slippage.</p>
+                </div>
+
+                <div class="ai-box">
+                    <h4 style="color: var(--accent-cyan);">👥 Talent Quality Signal</h4>
+                    <p>Your current pool of 3 vetted Solidity developers shows 94% outcome completion rates. Your hiring criteria are outperforming market benchmarks by 23%.</p>
+                </div>
+                <div class="ai-box ai-confidence">
+                    <h4>🧠 AI Confidence Score</h4>
+                    <p class="ai-desc">Confidence derived from delivery velocity, response consistency, and budget stability.</p>
+                    <div class="ai-score-row">
+                        <div class="ai-score">87%</div>
+                        <div class="ai-score-note">High probability of successful<br>outcome delivery</div>
+                    </div>
+                    <div class="ai-meta">Continuously updated using behavioral signals</div>
+                </div>
+
+                <div class="pro-tip">
+                    <strong>AI Insight:</strong> Data is refreshed in real-time based on GitHub commits and freelancer communication velocity.
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+        <script src="/socket.io/socket.io.js"></script>
+        <script type="module" src="dashboard.js"></script>
+        <script type="module" src="producer-ai.js"></script>
+        <script type="module">
+            import { requireAuth } from "./js/auth-guard.js";
+            requireAuth(["producer"]);
+            // Set active tab based on current page
+            const tabs = document.querySelectorAll('.top-tabs .tab');
+            tabs.forEach(tab => {
+                if (window.location.pathname.endsWith(tab.getAttribute('href'))) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+        </script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+config:
+  target: "{{ $processEnvironment.BASE_URL || 'http://localhost:5000' }}"
+  phases:
+    - duration: 30
+      arrivalRate: 33  # ~1000 users over 30s
+      rampTo: 100
+      name: "Ramp up to 100 users"
+    
+    - duration: 60
+      arrivalRate: 100
+      rampTo: 500
+      name: "Ramp up to 500 users"
+    
+    - duration: 60
+      arrivalRate: 500
+      rampTo: 1000
+      name: "Ramp up to 1000 users"
+    
+    - duration: 300
+      arrivalRate: 1000
+      name: "Hold at 1000 users"
+    
+    - duration: 60
+      arrivalRate: 1000
+      rampTo: 500
+      name: "Ramp down to 500 users"
+    
+    - duration: 60
+      arrivalRate: 500
+      rampTo: 100
+      name: "Ramp down to 100 users"
+    
+    - duration: 30
+      arrivalRate: 100
+      rampTo: 0
+      name: "Ramp down to 0 users"
+
+  processor: "./artillery-processor.js"
+  variables:
+    tokens: []
+    users: []
+
+  engines:
+    http:
+      timeout: 10
+  
+  plugins:
+    expect:
+      outputFormat: "json"
+  
+  http:
+    timeout: 10
+    max: 1000
+
+scenarios:
+  - name: "Health & Readiness"
+    weight: 10
+    flow:
+      - get:
+          url: "/health"
+          expect:
+            - statusCode: 200
+
+      - get:
+          url: "/ready"
+          expect:
+            - statusCode: 200
+
+      - think: 1
+
+  - name: "User Authentication"
+    weight: 15
+    flow:
+      - post:
+          url: "/api/login"
+          json:
+            email: "user{{ $randomString(8) }}@example.com"
+            password: "password123"
+          expect:
+            - statusCode: [200, 401]
+          capture:
+            - json: "$.token"
+              as: "authToken"
+
+      - think: 1
+
+  - name: "General API Operations"
+    weight: 30
+    flow:
+      - get:
+          url: "/api/contracts"
+          expect:
+            - statusCode: 200
+
+      - think: 0.5
+
+      - get:
+          url: "/api/messages"
+          expect:
+            - statusCode: 200
+
+      - think: 0.5
+
+      - get:
+          url: "/api/profiles"
+          expect:
+            - statusCode: 200
+
+      - think: 0.5
+
+      - get:
+          url: "/api/health-check"
+          expect:
+            - statusCode: [200, 404]
+
+      - think: 1
+
+  - name: "Payment Processing"
+    weight: 20
+    flow:
+      - post:
+          url: "/api/payments/create-intent"
+          json:
+            amount: 10000
+            contractId: "contract-{{ $randomString(12) }}"
+          expect:
+            - statusCode: [200, 201, 429]
+          capture:
+            - json: "$.clientSecret"
+              as: "paymentSecret"
+
+      - think: 1
+
+  - name: "Concurrent Load Simulation"
+    weight: 25
+    flow:
+      - loop:
+          - parallel:
+              - get:
+                  url: "/api/contracts"
+                  expect:
+                    - statusCode: 200
+
+              - get:
+                  url: "/api/messages"
+                  expect:
+                    - statusCode: 200
+
+              - get:
+                  url: "/api/profiles"
+                  expect:
+                    - statusCode: 200
+
+              - get:
+                  url: "/api/shortlist"
+                  expect:
+                    - statusCode: 200
+
+          - think: 2
+        count: 3
